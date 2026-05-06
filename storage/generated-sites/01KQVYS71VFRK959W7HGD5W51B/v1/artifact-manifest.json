@@ -1,0 +1,12 @@
+{
+    "submission_id": "01KQVYS71VFRK959W7HGD5W51B",
+    "version": 1,
+    "root_path": "/Applications/MAMP/htdocs/forgeai/storage/generated-sites/01KQVYS71VFRK959W7HGD5W51B/v1",
+    "source_path": "/Applications/MAMP/htdocs/forgeai/storage/generated-sites/01KQVYS71VFRK959W7HGD5W51B/v1/source",
+    "build_path": "/Applications/MAMP/htdocs/forgeai/storage/generated-sites/01KQVYS71VFRK959W7HGD5W51B/v1/build",
+    "files": [
+        "source/index.html",
+        "build/index.html"
+    ],
+    "generated_at": "2026-05-05T12:38:20+00:00"
+}

@@ -1,0 +1,16 @@
+{
+    "submission_id": "01KQVYS71VFRK959W7HGD5W51B",
+    "version": 9,
+    "root_path": "/Applications/MAMP/htdocs/forgeai/storage/generated-sites/01KQVYS71VFRK959W7HGD5W51B/v9",
+    "source_path": "/Applications/MAMP/htdocs/forgeai/storage/generated-sites/01KQVYS71VFRK959W7HGD5W51B/v9/source",
+    "build_path": "/Applications/MAMP/htdocs/forgeai/storage/generated-sites/01KQVYS71VFRK959W7HGD5W51B/v9/build",
+    "files": [
+        "source/index.html",
+        "source/public/index.html",
+        "source/resources/views/generated/home.blade.php",
+        "source/resources/views/generated/contact.blade.php",
+        "source/routes/web.php",
+        "build/index.html"
+    ],
+    "generated_at": "2026-05-06T07:11:36+00:00"
+}

@@ -1,0 +1,13 @@
+{
+    "submission_id": "01JPIPELINE123456789012345",
+    "version": 1,
+    "root_path": "/Applications/MAMP/htdocs/forgeai/storage/generated-sites/01JPIPELINE123456789012345/v1",
+    "source_path": "/Applications/MAMP/htdocs/forgeai/storage/generated-sites/01JPIPELINE123456789012345/v1/source",
+    "build_path": "/Applications/MAMP/htdocs/forgeai/storage/generated-sites/01JPIPELINE123456789012345/v1/build",
+    "files": [
+        "source/index.html",
+        "source/public/index.html",
+        "build/index.html"
+    ],
+    "generated_at": "2026-05-06T09:06:40+00:00"
+}

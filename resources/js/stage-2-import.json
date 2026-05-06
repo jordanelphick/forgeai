@@ -1,0 +1,97 @@
+{
+    "name": "ForgeAI - Stage 2: Design & Prototyping",
+    "nodes": [
+        {
+            "parameters": {
+                "trigger": "pageUpdated",
+                "databaseId": "34ee8313fea080308d84d3252fa68a40"
+            },
+            "name": "Notion Trigger - Status Changed",
+            "type": "n8n-nodes-base.notionTrigger",
+            "typeVersion": 1,
+            "position": [240, 300]
+        },
+        {
+            "parameters": {
+                "conditions": {
+                    "boolean": [
+                        {
+                            "value1": "={{ $json.properties?.Status?.select?.name }}",
+                            "operation": "equal",
+                            "value2": "Design"
+                        }
+                    ]
+                }
+            },
+            "name": "IF - Status is Design?",
+            "type": "n8n-nodes-base.if",
+            "typeVersion": 1,
+            "position": [480, 300]
+        },
+        {
+            "parameters": {
+                "operation": "get",
+                "pageId": "={{ $json.id }}"
+            },
+            "name": "Get Full Notion Page",
+            "type": "n8n-nodes-base.notion",
+            "typeVersion": 1,
+            "position": [720, 200],
+            "credentials": {
+                "notionApi": "ForgeAI Notion"
+            }
+        },
+        {
+            "parameters": {
+                "url": "http://host.docker.internal:8000/api/generate-design-prompts",
+                "method": "POST",
+                "sendBody": true,
+                "bodyContentType": "json",
+                "jsonParameters": true,
+                "bodyParameters": {
+                    "parameters": [
+                        {
+                            "name": "data",
+                            "value": "={{ $json }}"
+                        }
+                    ]
+                }
+            },
+            "name": "Generate Design Prompts (Laravel)",
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 4,
+            "position": [960, 200]
+        },
+        {
+            "parameters": {
+                "channel": "forgeai-alerts",
+                "text": "🚀 New Design Task Ready!\n\n*Project:* {{$json.properties?.[\"Project Name\"]?.title?.[0]?.text?.content}}\n*Status:* Design\n\nView in Notion: https://www.notion.so/{{$json.id}}"
+            },
+            "name": "Send Slack Notification",
+            "type": "n8n-nodes-base.slack",
+            "typeVersion": 1,
+            "position": [1200, 200],
+            "credentials": {
+                "slackApi": "Slack"
+            }
+        }
+    ],
+    "connections": {
+        "Notion Trigger - Status Changed": {
+            "main": [[{ "node": "IF - Status is Design?", "type": "main", "index": 0 }]]
+        },
+        "IF - Status is Design?": {
+            "main": [
+                [{ "node": "Get Full Notion Page", "type": "main", "index": 0 }],
+                []
+            ]
+        },
+        "Get Full Notion Page": {
+            "main": [[{ "node": "Generate Design Prompts (Laravel)", "type": "main", "index": 0 }]]
+        },
+        "Generate Design Prompts (Laravel)": {
+            "main": [[{ "node": "Send Slack Notification", "type": "main", "index": 0 }]]
+        }
+    },
+    "active": false
+}

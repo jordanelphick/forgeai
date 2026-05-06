@@ -1,0 +1,13 @@
+{
+    "submission_id": "01J12345678901234567890123",
+    "version": 1,
+    "root_path": "/Applications/MAMP/htdocs/forgeai/storage/generated-sites/01J12345678901234567890123/v1",
+    "source_path": "/Applications/MAMP/htdocs/forgeai/storage/generated-sites/01J12345678901234567890123/v1/source",
+    "build_path": "/Applications/MAMP/htdocs/forgeai/storage/generated-sites/01J12345678901234567890123/v1/build",
+    "files": [
+        "source/index.html",
+        "source/public/index.html",
+        "build/index.html"
+    ],
+    "generated_at": "2026-05-06T09:07:39+00:00"
+}

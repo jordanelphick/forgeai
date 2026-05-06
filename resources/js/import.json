@@ -1,0 +1,63 @@
+{
+    "name": "ForgeAI Stage 1 Discovery & Briefing",
+    "nodes": [
+        {
+            "parameters": { "httpMethod": "POST", "path": "brief-intake", "responseMode": "onReceived" },
+            "name": "Webhook Trigger",
+            "type": "n8n-nodes-base.webhook",
+            "typeVersion": 1,
+            "position": [240, 300]
+        },
+        {
+            "parameters": { "resource": "transcript", "operation": "get" },
+            "name": "Fireflies Get Transcript",
+            "type": "n8n-nodes-base.fireflies",
+            "typeVersion": 1,
+            "position": [480, 300],
+            "credentials": { "firefliesApi": "Fireflies" }
+        },
+        {
+            "parameters": {
+                "method": "POST",
+                "url": "http://localhost:8000/api/brief-webhook",
+                "sendBody": true,
+                "bodyContentType": "json",
+                "bodyParameters": [{ "name": "data", "value": "={{ $json }}" }]
+            },
+            "name": "Call Laravel BriefAgent",
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 2,
+            "position": [720, 300]
+        },
+        {
+            "parameters": {
+                "operation": "create",
+                "resource": "databasePage",
+                "databaseId": "34ee8313fea080308d84d3252fa68a40"
+            },
+            "name": "Create Notion Project Page",
+            "type": "n8n-nodes-base.notion",
+            "typeVersion": 1,
+            "position": [960, 300],
+            "credentials": { "notionApi": "Notion" }
+        },
+        {
+            "parameters": {
+                "fromEmail": "hello@forgeai.com.au",
+                "toEmail": "={{ $json.client_email || 'you@forgeai.com.au' }}",
+                "subject": "Your ForgeAI Project Brief is Ready",
+                "text": "Hi,\n\nYour brief is ready: {{ $json.notion_url }}"
+            },
+            "name": "Send Email",
+            "type": "n8n-nodes-base.emailSend",
+            "typeVersion": 1,
+            "position": [1200, 300]
+        }
+    ],
+    "connections": {
+        "Webhook Trigger": { "main": [[{ "node": "Fireflies Get Transcript" }]] },
+        "Fireflies Get Transcript": { "main": [[{ "node": "Call Laravel BriefAgent" }]] },
+        "Call Laravel BriefAgent": { "main": [[{ "node": "Create Notion Project Page" }]] },
+        "Create Notion Project Page": { "main": [[{ "node": "Send Email" }]] }
+    }
+}

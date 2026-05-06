@@ -1,0 +1,23 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::table('brief_submissions', function (Blueprint $table) {
+            $table->json('preview_payload')->nullable()->after('brief_payload');
+            $table->timestamp('preview_generated_at')->nullable()->after('preview_payload');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::table('brief_submissions', function (Blueprint $table) {
+            $table->dropColumn(['preview_payload', 'preview_generated_at']);
+        });
+    }
+};
